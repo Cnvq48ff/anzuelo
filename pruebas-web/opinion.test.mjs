@@ -50,3 +50,22 @@ test("enmascarar conserva dominios y montos con puntos", () => {
   const t = enmascarar("Consigne 1.250.000 a bancolombia.click, código 482913, tarjeta 4111 1111 1111 1111");
   assert.ok(t.includes("1.250.000") && t.includes("bancolombia.click")); assert.ok(!t.includes("482913") && !t.includes("4111"));
 });
+
+const captura = (c, h = {}) => new Request("https://a.test/api/leer", { method: "POST", headers: { Origin: "https://a.test", "Content-Type": "application/json", ...h }, body: JSON.stringify(c) });
+const FOTO = { imagen: "/9j/4AAQSkZJRg==", acepto: true };
+const lee = (texto) => entorno({ AI: { run: async function (_, p) { this.visto = p; return { choices: [{ message: { content: texto } }] }; } } });
+test("captura: solo con autorización, desde la página y si es JPEG", async () => {
+  assert.equal((await atender(captura({ imagen: FOTO.imagen }), entorno())).status, 400);
+  assert.equal((await atender(captura(FOTO, { Origin: "https://otro.test" }), entorno())).status, 403);
+  for (const imagen of ["https://a.test/x.jpg", "/9j/ x", 5, undefined, "iVBORw0KGgo="]) assert.equal((await atender(captura({ imagen, acepto: true }), entorno())).status, 400);
+  assert.equal((await atender(captura({ imagen: "/9j/" + "A".repeat(1_300_000), acepto: true }), entorno())).status, 413);
+});
+test("captura: devuelve el texto, recortado, y gasta el mismo cupo", async () => {
+  const e = lee("Otro: pague ya");
+  assert.deepEqual(await (await atender(captura(FOTO), e)).json(), { texto: "Otro: pague ya" });
+  assert.equal(e.AI.visto.messages[1].content[0].image_url.url, "data:image/jpeg;base64," + FOTO.imagen);
+  await atender(pedir(ok), e);
+  assert.equal((await atender(captura(FOTO), e)).status, 429);
+  assert.equal((await (await atender(captura(FOTO), lee("SIN TEXTO"))).json()).texto, "");
+  assert.equal((await (await atender(captura(FOTO), lee("a".repeat(9000)))).json()).texto.length, 6000);
+});

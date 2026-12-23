@@ -26,6 +26,9 @@ threats, sextortion, fake relatives in trouble, advance-fee loans and bank imper
 In my own experiment, an email with invisible text fooled a local model **5 out of 5 times** when pasted in unprotected. With this
 project's safeguards the final verdict stayed “malicious” in all 10 runs. [See the experiment](experimentos/resultados-inyeccion.md) (Spanish).
 
+**Attachments:** PDF, Word, `.eml`, HTML, text and exported WhatsApp chats are read in the browser and never uploaded. Screenshots are transcribed by an AI model,
+only after the person sees the image, can black out parts and ticks a consent box. APK and other programs are flagged, never opened.
+
 ## Two tools, one project
 
 | | Pilas con eso | Anzuelo |

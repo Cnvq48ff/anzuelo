@@ -35,12 +35,25 @@ Pilas con eso compara cada letra con la tabla de confundibles de Unicode, marca 
 El resultado empieza por qué hacer, con las líneas 123 y 165 cuando hay amenaza. Después muestra cada parte marcada y su razón.
 Nunca dice «es seguro»: si no encuentra nada, lo aclara como «sin señales».
 
+## Archivos adjuntos
+
+| Archivo | Cómo se lee |
+|---|---|
+| PDF, Word, correo (`.eml`), HTML, texto y chat exportado de WhatsApp | En el navegador, con lectores propios y sin dependencias. No se envía. También muestra a dónde lleva cada enlace. |
+| Capturas y fotos | Un modelo de IA copia el texto. Antes, la persona ve la imagen, puede tapar partes y debe aceptar. |
+| APK, EXE y otros programas | No se abren: la página avisa que no se instalen, aunque les hayan cambiado el nombre. |
+
+Límites: no lee audios, videos, archivos con clave ni PDF escaneados. La IA puede copiar mal una palabra, y en una captura no se
+distinguen las letras falsas de un enlace.
+
 ## Cómo funciona
 
 ```mermaid
 flowchart LR
-  A["Mensaje pegado"] --> B["Reglas en el navegador"]
+  A["Mensaje pegado o documento"] --> B["Reglas en el navegador"]
   B --> C["Resultado y qué hacer"]
+  F["Captura"] -. "solo si la persona acepta" .-> G["La IA copia el texto"]
+  G --> A
   C -. "solo si la persona acepta" .-> D["Texto enmascarado"]
   D --> E["Modelo abierto en Workers AI"]
   E -- "puede subir el riesgo, nunca bajarlo" --> C

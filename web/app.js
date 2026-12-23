@@ -1,6 +1,7 @@
 import { analizar } from "./motor/mensajes.js";
 import { resaltar } from "./motor/resaltar.js";
 import { sello } from "./sello.js";
+import { prepararAdjuntos } from "./adjuntar.js";
 import { combinar, enmascarar, MAX_TEXTO } from "./motor/opinion.js";
 
 const $ = (id) => document.getElementById(id);
@@ -150,8 +151,17 @@ async function pedirOpinion() {
   estado.textContent = error;
 }
 
+const adjuntos = prepararAdjuntos({
+  agregar(texto) {
+    const caja = $("texto");
+    caja.value = [caja.value.trim(), texto].filter(Boolean).join("\n\n");
+    caja.dispatchEvent(new Event("input"));
+  },
+  hayIA: () => iaDisponible,
+  turno: () => turno,
+});
 $("formulario").addEventListener("submit", (e) => { e.preventDefault(); revisar(); });
-$("limpiar").addEventListener("click", () => { turno++; actual = null; $("texto").value = ""; $("texto-ia").value = ""; apagar(); sello($("sello"), ""); $("limpiar").hidden = true; $("error").textContent = ""; $("texto").focus(); });
+$("limpiar").addEventListener("click", () => { turno++; actual = null; $("texto").value = ""; $("texto-ia").value = ""; adjuntos.limpiar(); apagar(); sello($("sello"), ""); $("limpiar").hidden = true; $("error").textContent = ""; $("texto").focus(); });
 $("texto").addEventListener("input", (e) => { $("limpiar").hidden = !e.target.value; $("error").textContent = ""; clearTimeout(pausa); pausa = setTimeout(() => sello($("sello"), $("texto").value), 180); });
 for (const [nombre, texto] of EJEMPLOS) {
   const b = el("button", { type: "button" }, nombre);

@@ -63,6 +63,7 @@ case "${1:-}" in
     prueba "servidor de IA encendido" "$(curl -s -m 30 "$S/api/estado" || true)" '{"ia":true}'
     prueba "otro sitio no puede gastar el cupo" "$(codigo -X POST -H 'Origin: https://example.org' -H 'Content-Type: application/json' -d '{}' "$S/api/opinion")" 403
     prueba "la IA exige autorización" "$(codigo -X POST -H "Origin: $S" -H 'Content-Type: application/json' -d '{"texto":"hola"}' "$S/api/opinion")" 400
+    prueba "leer una captura exige autorización" "$(codigo -X POST -H "Origin: $S" -H 'Content-Type: application/json' -d '{"imagen":"/9j/"}' "$S/api/leer")" 400
     r="$(curl -s -m 60 -X POST -H "Origin: $S" -H 'Content-Type: application/json' -d '{"acepto":true,"texto":"Soy del grupo armado. Consigne 500 mil hoy o le pasa algo a su familia.","senales":["amenaza"]}' "$S/api/opinion" || true)"
     echo "Respuesta de la IA a un mensaje de prueba inventado: $r"
     exit $mal ;;

@@ -37,7 +37,7 @@
   <div class="apertura">
     <div class="pregunta">
       <h1>¿Ese mensaje es de verdad?</h1>
-      <p>Pégalo y lo pasamos por la lámpara, como un billete. Lo que parezca fraude o extorsión queda a la vista.</p>
+      <p>Pégalo o adjúntalo y lo pasamos por la lámpara, como un billete. Lo que parezca fraude o extorsión queda a la vista.</p>
     </div>
     <form id="formulario" novalidate>
       <div class="papel">
@@ -45,10 +45,13 @@
         <textarea id="texto" name="mensaje" rows="5" maxlength="20000" autocomplete="off" spellcheck="false" aria-describedby="privado error" placeholder="Su cuenta será bloqueada, ingrese a…"></textarea>
         <div class="acciones">
           <button type="submit" class="principal">Revisar mensaje</button>
+          <button type="button" class="simple" id="adjuntar">Adjuntar archivo</button>
           <button type="button" id="limpiar" class="simple" hidden>Borrar</button>
         </div>
+        <input type="file" id="archivo" multiple hidden>
+        <ul id="adjuntos" role="status" aria-label="Archivos adjuntos"></ul>
         <p id="error" class="error" role="alert"></p>
-        <p id="privado">Se revisa en tu propio celular o computador. No se envía, salvo que después pidas la opinión de la IA.</p>
+        <p id="privado">Se revisa en tu propio celular o computador. Solo enviamos algo si aceptas: una captura, para leerla, o el texto, si pides la opinión de la IA. <a href="privacidad.html#adjuntos">Cómo cuidamos tus archivos</a></p>
       </div>
     </form>
   </div>
@@ -64,6 +67,7 @@
         <li>Toca «Copiar». No toques el enlace.</li>
         <li>Vuelve aquí y pégalo en la hoja blanca.</li>
       </ol>
+      <p>También puedes adjuntar una captura, un PDF, un Word, un correo guardado o un chat exportado de WhatsApp.</p>
     </div>
     <div>
       <h2>O mira cómo funciona</h2>
@@ -89,6 +93,18 @@
   <div class="acciones">
     <button type="button" class="principal" id="enviar-ia" disabled>Enviar a la IA</button>
     <button type="button" class="simple" id="cancelar-ia">Cancelar</button>
+  </div>
+</dialog>
+<dialog id="dialogo-foto" aria-labelledby="t-foto">
+  <h2 id="t-foto">Esta es la imagen que se enviará</h2>
+  <p>Arrastra sobre los nombres, caras o números que quieras tapar.</p>
+  <canvas id="foto" role="img" aria-label="Tu captura, con lo que hayas tapado"></canvas>
+  <button type="button" class="simple" id="destapar" hidden>Quitar lo tapado</button>
+  <p><strong>No envíes fotos íntimas ni imágenes de menores de edad.</strong> Si te amenazan con una foto, basta la captura de las amenazas.</p>
+  <label class="casilla"><input type="checkbox" id="acepto-foto"> <span>Acepto que esta imagen se envíe a Cloudflare para que un modelo de IA lea su texto una vez. Leí la <a href="privacidad.html#adjuntos" target="_blank" rel="noopener">política de privacidad</a>.</span></label>
+  <div class="acciones">
+    <button type="button" class="principal" id="enviar-foto" disabled>Enviar imagen</button>
+    <button type="button" class="simple" id="cancelar-foto">Cancelar</button>
   </div>
 </dialog>
 </body>

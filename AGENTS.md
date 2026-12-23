@@ -11,6 +11,8 @@
   servidor de IA, `pruebas-web/` sus pruebas (`npm test`). Marcas en `web/motor/marcas.js`. `confundibles.js` se genera, no se edita.
   Reglas: nunca decir «es seguro»; nunca `innerHTML` con texto de la persona; no registrar textos en el servidor; toda
   regla nueva lleva un caso fraudulento y uno normal en las pruebas; vigilar expresiones regulares lentas.
+- **Adjuntos:** `web/motor/adjuntos.js` y `pdf.js` leen documentos en el navegador (nunca se envían); `web/adjuntar.js` maneja el botón y el permiso; `/api/leer` copia el
+  texto de una captura y exige `acepto`. Nunca enviar una imagen sin mostrarla y sin la casilla. Todo lector nuevo lleva su archivo hostil en `adjuntos.test.mjs`.
 - **Diseño web («la lámpara»):** el mensaje se revisa como un billete. De día, papel de seguridad (#d3e8dd) con grabado en dos tintas que
   `web/sello.js` genera a partir del texto; al revisar, un tubo de luz baja y la página queda en violeta (#1b0f52, clase `lampara`) con lo
   sospechoso brillando (#e9ff70). Las roturas del grabado = señales del motor; es adorno, no prueba. No imitar billetes reales. Letra Overpass
