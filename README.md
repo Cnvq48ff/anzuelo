@@ -52,7 +52,7 @@ flowchart LR
 | La IA no puede bajar el riesgo | Un mensaje puede traer órdenes escondidas para la IA (inyección de prompt, OWASP LLM01). |
 | Se enmascaran correos, celulares, cédulas y tarjetas | El modelo no los necesita para opinar. |
 | El servidor no guarda los textos | Tampoco los escribe en sus registros cuando algo falla. |
-| CSP sin terceros ni código en línea | Sin analítica, publicidad ni fuentes externas. |
+| CSP sin terceros ni código en línea | Sin publicidad, cookies ni fuentes externas. Lo único que sale es un aviso anónimo al contador de visitas: suma uno por día y nunca lleva el mensaje. |
 
 En un experimento propio, un correo con texto invisible engañó a un modelo local **5 de 5 veces** cuando se le pegó sin
 protección. Con las defensas del proyecto, el veredicto final siguió siendo «malicioso» en las 10 corridas.
