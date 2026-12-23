@@ -1,0 +1,128 @@
+{
+  "anzuelo": "0.1.0",
+  "mensaje": {
+    "tipo": "correo",
+    "registro": {
+      "archivo": "02-dian-adjunto-html.eml",
+      "sha256": "e7552064a11189eecebaa379e1f9e2c0191ec5d485a3b4bd9deb3cf06ba6f481",
+      "bytes": 1199,
+      "leido_utc": "2026-12-18T05:14:58Z"
+    },
+    "remitente": {
+      "nombre": "DIAN Notificaciones",
+      "correo": "notificaciones@dian-notificaciones.xyz",
+      "dominio": "dian-notificaciones.xyz"
+    },
+    "asunto": "Factura electronica pendiente - evite multa",
+    "texto": "Senor contribuyente: tiene una factura electronica pendiente de revision. Abra el documento adjunto hoy mismo para evitar una multa.",
+    "texto_oculto": "",
+    "enlaces_html": [],
+    "formularios": [
+      "https://dian-documentos.xyz/recibir.php"
+    ],
+    "adjuntos": [
+      {
+        "nombre": "Factura_DIAN_2026.pdf.html",
+        "tipo": "text/html",
+        "bytes": 254,
+        "sha256": "7693bbd0002bc2efde8110b959e152d4e47c485296b715f834e7600ff422631e",
+        "formularios": [
+          "https://dian-documentos.xyz/recibir.php"
+        ],
+        "texto": "DIAN - Factura electronica Para ver su documento ingrese su correo y contrasena"
+      }
+    ],
+    "auth": {
+      "spf": "softfail",
+      "dkim": "fail",
+      "dmarc": "fail"
+    },
+    "reply_to": "",
+    "return_path": "",
+    "recibido": [
+      "from mail.ejemplo-falso.invalid (unknown [203.0.113.45])\tby mx.example.org with ESMTP; Tue, 16 Dec 2026 08:12:00 -0500"
+    ],
+    "iocs": {
+      "urls": [
+        "https://dian-documentos.xyz/recibir.php"
+      ],
+      "dominios": [
+        "dian-documentos.xyz"
+      ],
+      "ips": [],
+      "correos": [],
+      "telefonos": []
+    }
+  },
+  "reglas": {
+    "puntaje": 100,
+    "veredicto": "malicioso",
+    "hallazgos": [
+      {
+        "id": "auth",
+        "peso": 20,
+        "titulo": "El correo no pasa la autenticación del dominio",
+        "evidencia": "SPF=softfail, DKIM=fail, DMARC=fail",
+        "attack": "T1566",
+        "tactica": "Acceso inicial"
+      },
+      {
+        "id": "suplanta_remitente",
+        "peso": 25,
+        "titulo": "Dice ser DIAN pero escribe desde otro dominio",
+        "evidencia": "remitente notificaciones@dian-notificaciones[.]xyz; oficiales: dian.gov.co",
+        "attack": "T1656",
+        "tactica": "Evasión (suplantación)"
+      },
+      {
+        "id": "dominio_imita",
+        "peso": 30,
+        "titulo": "Enlace a un dominio que imita a DIAN",
+        "evidencia": "dian-documentos[.]xyz: contiene «dian» pero no es un dominio oficial de DIAN",
+        "attack": "T1583.001",
+        "tactica": "Desarrollo de recursos (dominio)"
+      },
+      {
+        "id": "tld",
+        "peso": 8,
+        "titulo": "Dominio con terminación muy usada en fraudes",
+        "evidencia": "dian-documentos[.]xyz",
+        "attack": "T1583.001",
+        "tactica": "Desarrollo de recursos (dominio)"
+      },
+      {
+        "id": "urgencia",
+        "peso": 15,
+        "titulo": "Presiona con urgencia o amenaza",
+        "evidencia": "evite, hoy mismo, multa, pendiente",
+        "attack": "T1566",
+        "tactica": "Ingeniería social"
+      },
+      {
+        "id": "adjunto",
+        "peso": 25,
+        "titulo": "Adjunto de un tipo usado para atacar",
+        "evidencia": "Factura_DIAN_2026.pdf.html (text/html, SHA-256 7693bbd0002bc2ef…)",
+        "attack": "T1566.001",
+        "tactica": "Acceso inicial"
+      },
+      {
+        "id": "adjunto_formulario",
+        "peso": 25,
+        "titulo": "El adjunto trae un formulario que envía datos a internet",
+        "evidencia": "hxxps://dian-documentos[.]xyz/recibir[.]php",
+        "attack": "T1566.001",
+        "tactica": "Acceso inicial"
+      }
+    ],
+    "marcas": [
+      "DIAN"
+    ]
+  },
+  "ia": {},
+  "final": {
+    "veredicto": "malicioso",
+    "motivo": "solo reglas (modo sin IA)",
+    "revision_humana": true
+  }
+}

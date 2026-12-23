@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+# informes de correos reales: nunca al repo (pueden tener datos personales)
+reales/
+informes/
+.wrangler/
+node_modules/
+.dev.vars
+# configuración de este equipo y notas internas
+publicar.local
+AGENTS.local.md
+marca/exploracion/

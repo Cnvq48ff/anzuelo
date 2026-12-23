@@ -1,0 +1,138 @@
+{
+  "anzuelo": "0.1.0",
+  "mensaje": {
+    "tipo": "correo",
+    "registro": {
+      "archivo": "01-bancolombia-clave.eml",
+      "sha256": "f7596ec363e3fa0c528b2c4e03a946a0b058e5c71484db92b4d500bb059fa795",
+      "bytes": 1030,
+      "leido_utc": "2026-12-18T05:14:58Z"
+    },
+    "remitente": {
+      "nombre": "Bancolombia Alertas",
+      "correo": "alertas@bancolombia-seguridad.top",
+      "dominio": "bancolombia-seguridad.top"
+    },
+    "asunto": "Su cuenta sera bloqueada en 24 horas",
+    "texto": "Estimado cliente,\nDetectamos un ingreso inusual. Su cuenta sera\nbloqueada en 24 horas\nsi no actualiza sus datos.\nPara evitarlo, ingrese aqui con su usuario y clave y el codigo de seguridad que le llegara por SMS:\nhttps://www.bancolombia.com/personas\nGracias por confiar en nosotros.",
+    "texto_oculto": "",
+    "enlaces_html": [
+      {
+        "href": "http://bancolombia-seguridad.top/personas/login?id=88421",
+        "texto": "https://www.bancolombia.com/personas"
+      }
+    ],
+    "formularios": [],
+    "adjuntos": [],
+    "auth": {
+      "spf": "fail",
+      "dkim": "none",
+      "dmarc": "fail"
+    },
+    "reply_to": "soporte.bancolombia.co@correo-gratis.example",
+    "return_path": "rebote@envios-masivos.xyz",
+    "recibido": [
+      "from mail.ejemplo-falso.invalid (unknown [203.0.113.45])\tby mx.example.org with ESMTP; Tue, 16 Dec 2026 08:12:00 -0500"
+    ],
+    "iocs": {
+      "urls": [
+        "https://www.bancolombia.com/personas",
+        "http://bancolombia-seguridad.top/personas/login?id=88421"
+      ],
+      "dominios": [
+        "www.bancolombia.com",
+        "bancolombia-seguridad.top"
+      ],
+      "ips": [],
+      "correos": [],
+      "telefonos": []
+    }
+  },
+  "reglas": {
+    "puntaje": 100,
+    "veredicto": "malicioso",
+    "hallazgos": [
+      {
+        "id": "auth",
+        "peso": 20,
+        "titulo": "El correo no pasa la autenticación del dominio",
+        "evidencia": "SPF=fail, DKIM=none, DMARC=fail",
+        "attack": "T1566",
+        "tactica": "Acceso inicial"
+      },
+      {
+        "id": "suplanta_remitente",
+        "peso": 25,
+        "titulo": "Dice ser Bancolombia pero escribe desde otro dominio",
+        "evidencia": "remitente alertas@bancolombia-seguridad[.]top; oficiales: bancolombia.com, grupobancolombia.com, bancolombia.com.co",
+        "attack": "T1656",
+        "tactica": "Evasión (suplantación)"
+      },
+      {
+        "id": "dominio_imita",
+        "peso": 30,
+        "titulo": "Enlace a un dominio que imita a Bancolombia",
+        "evidencia": "bancolombia-seguridad[.]top: contiene «bancolombia» pero no es un dominio oficial de Bancolombia",
+        "attack": "T1583.001",
+        "tactica": "Desarrollo de recursos (dominio)"
+      },
+      {
+        "id": "tld",
+        "peso": 8,
+        "titulo": "Dominio con terminación muy usada en fraudes",
+        "evidencia": "bancolombia-seguridad[.]top",
+        "attack": "T1583.001",
+        "tactica": "Desarrollo de recursos (dominio)"
+      },
+      {
+        "id": "texto_enlace",
+        "peso": 25,
+        "titulo": "El enlace muestra un sitio y lleva a otro",
+        "evidencia": "se ve «https://www.bancolombia.com/personas» → va a bancolombia-seguridad[.]top",
+        "attack": "T1566.002",
+        "tactica": "Acceso inicial"
+      },
+      {
+        "id": "reply_to",
+        "peso": 12,
+        "titulo": "Las respuestas van a otro dominio",
+        "evidencia": "Reply-To: soporte[.]bancolombia[.]co@correo-gratis[.]example",
+        "attack": "T1566",
+        "tactica": "Acceso inicial"
+      },
+      {
+        "id": "return_path",
+        "peso": 5,
+        "titulo": "El servidor de envío es de otro dominio",
+        "evidencia": "Return-Path: rebote@envios-masivos[.]xyz",
+        "attack": "T1566",
+        "tactica": "Acceso inicial"
+      },
+      {
+        "id": "urgencia",
+        "peso": 12,
+        "titulo": "Presiona con urgencia o amenaza",
+        "evidencia": "24 horas, bloqueada",
+        "attack": "T1566",
+        "tactica": "Ingeniería social"
+      },
+      {
+        "id": "credenciales",
+        "peso": 22,
+        "titulo": "Pide claves, códigos o datos",
+        "evidencia": "actualiza sus datos, clave, codigo de seguridad, ingrese aqui",
+        "attack": "T1598.003",
+        "tactica": "Reconocimiento (robo de credenciales)"
+      }
+    ],
+    "marcas": [
+      "Bancolombia"
+    ]
+  },
+  "ia": {},
+  "final": {
+    "veredicto": "malicioso",
+    "motivo": "solo reglas (modo sin IA)",
+    "revision_humana": true
+  }
+}

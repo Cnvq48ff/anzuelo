@@ -1,0 +1,45 @@
+{
+  "anzuelo": "0.1.0",
+  "mensaje": {
+    "tipo": "sms",
+    "registro": {
+      "archivo": "07-sms-legitimo.txt",
+      "sha256": "0384f3f4ca4f4bb33ca16ef550525fcf2d78af1cd3451cde7083c3fe59f059ee",
+      "bytes": 162,
+      "leido_utc": "2026-12-18T05:14:58Z"
+    },
+    "remitente": {
+      "nombre": "899999",
+      "correo": "",
+      "dominio": ""
+    },
+    "asunto": "",
+    "texto": "Recuerda que tu factura de este mes ya esta disponible en la app. Claro que si, puedes pagarla cuando quieras antes del 30. No respondas este mensaje.",
+    "texto_oculto": "",
+    "enlaces_html": [],
+    "formularios": [],
+    "adjuntos": [],
+    "auth": {},
+    "reply_to": "",
+    "return_path": "",
+    "iocs": {
+      "urls": [],
+      "dominios": [],
+      "ips": [],
+      "correos": [],
+      "telefonos": []
+    }
+  },
+  "reglas": {
+    "puntaje": 0,
+    "veredicto": "sin señales fuertes",
+    "hallazgos": [],
+    "marcas": []
+  },
+  "ia": {},
+  "final": {
+    "veredicto": "sin señales fuertes",
+    "motivo": "solo reglas (modo sin IA)",
+    "revision_humana": false
+  }
+}

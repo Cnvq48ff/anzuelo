@@ -1,0 +1,17 @@
+Received: from mail.example.org (mail.example.org [198.51.100.7])
+	by mx.example.org with ESMTPS; Mon, 15 Dec 2026 07:00:00 -0500
+Authentication-Results: mx.example.org; spf=pass smtp.mailfrom=example.org; dkim=pass header.d=example.org; dmarc=pass
+From: "Biblioteca Universitaria" <boletin@example.org>
+To: usuario@example.org
+Subject: Horario de vacaciones de la biblioteca
+Date: Mon, 15 Dec 2026 07:00:00 -0500
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Hola,
+
+Les recordamos que la biblioteca atendera de 8:00 a 12:00 entre el 22 de diciembre y el 9 de enero.
+El catalogo en linea sigue disponible en https://www.example.org/biblioteca.
+
+Felices fiestas.
+Equipo de Biblioteca

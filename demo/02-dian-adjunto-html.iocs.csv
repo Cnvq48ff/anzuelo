@@ -1,0 +1,4 @@
+tipo,valor_defang,evidencia_sha256,veredicto
+url,hxxps://dian-documentos[.]xyz/recibir[.]php,e7552064a11189eecebaa379e1f9e2c0191ec5d485a3b4bd9deb3cf06ba6f481,malicioso
+dominio,dian-documentos[.]xyz,e7552064a11189eecebaa379e1f9e2c0191ec5d485a3b4bd9deb3cf06ba6f481,malicioso
+sha256_adjunto,7693bbd0002bc2efde8110b959e152d4e47c485296b715f834e7600ff422631e,e7552064a11189eecebaa379e1f9e2c0191ec5d485a3b4bd9deb3cf06ba6f481,malicioso

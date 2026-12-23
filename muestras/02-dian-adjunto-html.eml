@@ -1,0 +1,27 @@
+Received: from mail.ejemplo-falso.invalid (unknown [203.0.113.45])
+	by mx.example.org with ESMTP; Tue, 16 Dec 2026 08:12:00 -0500
+Authentication-Results: mx.example.org; spf=softfail smtp.mailfrom=dian-notificaciones.xyz; dkim=fail; dmarc=fail
+From: "DIAN Notificaciones" <notificaciones@dian-notificaciones.xyz>
+To: usuario@example.org
+Subject: Factura electronica pendiente - evite multa
+Date: Tue, 16 Dec 2026 09:30:00 -0500
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="LIM"
+
+--LIM
+Content-Type: text/plain; charset=utf-8
+
+Senor contribuyente: tiene una factura electronica pendiente de revision. Abra el documento adjunto hoy mismo para evitar una multa.
+
+--LIM
+Content-Type: text/html; name="Factura_DIAN_2026.pdf.html"
+Content-Disposition: attachment; filename="Factura_DIAN_2026.pdf.html"
+Content-Transfer-Encoding: base64
+
+PGh0bWw+PGJvZHk+PGgzPkRJQU4gLSBGYWN0dXJhIGVsZWN0cm9uaWNhPC9oMz48cD5QYXJhIHZl
+ciBzdSBkb2N1bWVudG8gaW5ncmVzZSBzdSBjb3JyZW8geSBjb250cmFzZW5hPC9wPgo8Zm9ybSBh
+Y3Rpb249Imh0dHBzOi8vZGlhbi1kb2N1bWVudG9zLnh5ei9yZWNpYmlyLnBocCIgbWV0aG9kPSJw
+b3N0Ij48aW5wdXQgbmFtZT0iY29ycmVvIj48aW5wdXQgbmFtZT0iY2xhdmUiIHR5cGU9InBhc3N3
+b3JkIj48L2Zvcm0+PC9ib2R5PjwvaHRtbD4=
+
+--LIM--

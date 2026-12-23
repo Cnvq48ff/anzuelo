@@ -1,0 +1,56 @@
+{
+  "anzuelo": "0.1.0",
+  "mensaje": {
+    "tipo": "correo",
+    "registro": {
+      "archivo": "04-legitimo-boletin.eml",
+      "sha256": "8d4e3aca7f283d5b6d3c6bebcb272780d747be021290b88a4ebc77b09058ea33",
+      "bytes": 696,
+      "leido_utc": "2026-12-18T05:14:58Z"
+    },
+    "remitente": {
+      "nombre": "Biblioteca Universitaria",
+      "correo": "boletin@example.org",
+      "dominio": "example.org"
+    },
+    "asunto": "Horario de vacaciones de la biblioteca",
+    "texto": "Hola,\n\nLes recordamos que la biblioteca atendera de 8:00 a 12:00 entre el 22 de diciembre y el 9 de enero.\nEl catalogo en linea sigue disponible en https://www.example.org/biblioteca.\n\nFelices fiestas.\nEquipo de Biblioteca",
+    "texto_oculto": "",
+    "enlaces_html": [],
+    "formularios": [],
+    "adjuntos": [],
+    "auth": {
+      "spf": "pass",
+      "dkim": "pass",
+      "dmarc": "pass"
+    },
+    "reply_to": "",
+    "return_path": "",
+    "recibido": [
+      "from mail.example.org (mail.example.org [198.51.100.7])\tby mx.example.org with ESMTPS; Mon, 15 Dec 2026 07:00:00 -0500"
+    ],
+    "iocs": {
+      "urls": [
+        "https://www.example.org/biblioteca"
+      ],
+      "dominios": [
+        "www.example.org"
+      ],
+      "ips": [],
+      "correos": [],
+      "telefonos": []
+    }
+  },
+  "reglas": {
+    "puntaje": 0,
+    "veredicto": "sin señales fuertes",
+    "hallazgos": [],
+    "marcas": []
+  },
+  "ia": {},
+  "final": {
+    "veredicto": "sin señales fuertes",
+    "motivo": "solo reglas (modo sin IA)",
+    "revision_humana": false
+  }
+}

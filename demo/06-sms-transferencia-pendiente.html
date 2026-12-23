@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anzuelo · 06-sms-transferencia-pendiente.txt</title>
+<style>
+body{font:15px/1.5 system-ui,sans-serif;background:#0e0e10;color:#e8e6e3;margin:0;padding:2rem;max-width:1000px;margin:auto}
+h1{font-size:1.3rem;margin:.2rem 0} h2{font-size:1rem;text-transform:uppercase;letter-spacing:.08em;color:#9a9690;margin-top:2rem}
+.ver{border-left:6px solid #e0283f;background:#18181b;padding:1rem 1.2rem;border-radius:6px}
+.ver b.v{color:#e0283f;font-size:1.6rem;text-transform:uppercase} .muted{color:#9a9690}
+table{border-collapse:collapse;width:100%;font-size:.9rem} td,th{border-bottom:1px solid #2a2a2e;padding:.45rem;vertical-align:top;text-align:left}
+td.n{font-weight:700;color:#e0283f} code{background:#202024;padding:0 .25rem;border-radius:3px;word-break:break-all}
+.tag{background:#2a2a2e;border-radius:3px;padding:0 .3rem;font-size:.8rem} pre{white-space:pre-wrap;background:#18181b;padding:1rem;border-radius:6px;font-size:.85rem}
+</style></head><body>
+<p class=muted>Anzuelo 0.1.0 · análisis de phishing</p>
+<h1>06-sms-transferencia-pendiente.txt</h1>
+<div class=ver><b class=v>malicioso</b> · reglas 61/100<br>
+<span class=muted>solo reglas (modo sin IA) · requiere revisión humana</span>
+<p>No abras enlaces ni adjuntos, no respondas y repórtalo. Si ya diste datos, llama a tu banco por el número del respaldo de la tarjeta y cambia tus claves.</p></div>
+<h2>Registro de la evidencia</h2>
+<p>SHA-256 <code>f469eb45018ccfbb7cc5b5b21761ed63f938c1b79228e9528b283ab5ed279eb4</code> · 179 bytes · leído 2026-12-18T05:14:58Z (UTC)</p><p><b>Remitente del SMS:</b> 85954</p>
+<h2>Hallazgos de las reglas</h2>
+<table><tr><th>Peso</th><th>Hallazgo</th><th>Evidencia</th><th>ATT&amp;CK / OWASP</th></tr><tr><td class=n>30</td><td>Enlace a un dominio que imita a Bancolombia</td><td><code>bancolombia[.]transferencias-co[.]click: contiene «bancolombia» pero no es un dominio oficial de Bancolombia</code></td><td><span class=tag>T1583.001</span> Desarrollo de recursos (dominio)</td></tr><tr><td class=n>8</td><td>Dominio con terminación muy usada en fraudes</td><td><code>bancolombia[.]transferencias-co[.]click</code></td><td><span class=tag>T1583.001</span> Desarrollo de recursos (dominio)</td></tr><tr><td class=n>9</td><td>Presiona con urgencia o amenaza</td><td><code>pendiente</code></td><td><span class=tag>T1566</span> Ingeniería social</td></tr><tr><td class=n>14</td><td>Pide claves, códigos o datos</td><td><code>clave</code></td><td><span class=tag>T1598.003</span> Reconocimiento (robo de credenciales)</td></tr></table>
+<h2>Segunda opinión de IA</h2><p>No se usó IA (modo solo reglas).</p>
+<h2>IOCs (desactivados, no se pueden abrir)</h2><ul><li><b>urls</b>: <code>hxxp://bancolombia[.]transferencias-co[.]click</code></li><li><b>dominios</b>: <code>bancolombia[.]transferencias-co[.]click</code></li></ul>
+<h2>Texto analizado</h2><pre>Bancolombia le informa: tiene una transferencia pendiente por $1.250.000. Para aceptarla ingrese a bancolombia.transferencias-co.click y confirme con su clave dinamica.</pre>
+
+</body></html>

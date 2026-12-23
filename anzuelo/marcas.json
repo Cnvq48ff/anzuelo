@@ -1,0 +1,219 @@
+{
+  "_nota": "Marcas que más se suplantan en Colombia y sus dominios oficiales. Revisar y ampliar a mano: un dominio oficial que falte aquí da un falso positivo, uno de más da un falso negativo.",
+  "marcas": [
+    {
+      "nombre": "Bancolombia",
+      "claves": [
+        "bancolombia"
+      ],
+      "dominios": [
+        "bancolombia.com",
+        "grupobancolombia.com",
+        "bancolombia.com.co"
+      ]
+    },
+    {
+      "nombre": "Nequi",
+      "claves": [
+        "nequi"
+      ],
+      "dominios": [
+        "nequi.com.co",
+        "nequi.co"
+      ]
+    },
+    {
+      "nombre": "Davivienda",
+      "claves": [
+        "davivienda"
+      ],
+      "dominios": [
+        "davivienda.com"
+      ]
+    },
+    {
+      "nombre": "Daviplata",
+      "claves": [
+        "daviplata"
+      ],
+      "dominios": [
+        "daviplata.com"
+      ]
+    },
+    {
+      "nombre": "BBVA",
+      "claves": [
+        "bbva"
+      ],
+      "dominios": [
+        "bbva.com.co",
+        "bbva.com"
+      ]
+    },
+    {
+      "nombre": "Banco de Bogotá",
+      "claves": [
+        "bancodebogota",
+        "banco de bogota",
+        "banco de bogotá"
+      ],
+      "dominios": [
+        "bancodebogota.com",
+        "bancodebogota.com.co"
+      ]
+    },
+    {
+      "nombre": "Banco Popular",
+      "claves": [
+        "bancopopular",
+        "banco popular"
+      ],
+      "dominios": [
+        "bancopopular.com.co"
+      ]
+    },
+    {
+      "nombre": "Banco de Occidente",
+      "claves": [
+        "bancodeoccidente",
+        "banco de occidente"
+      ],
+      "dominios": [
+        "bancodeoccidente.com.co"
+      ]
+    },
+    {
+      "nombre": "Banco AV Villas",
+      "claves": [
+        "avvillas",
+        "av villas"
+      ],
+      "dominios": [
+        "avvillas.com.co",
+        "bancoavvillas.com.co"
+      ]
+    },
+    {
+      "nombre": "Scotiabank Colpatria",
+      "claves": [
+        "colpatria",
+        "scotiabank"
+      ],
+      "dominios": [
+        "scotiabankcolpatria.com"
+      ]
+    },
+    {
+      "nombre": "Banco Falabella",
+      "claves": [
+        "falabella"
+      ],
+      "dominios": [
+        "bancofalabella.com.co",
+        "falabella.com.co"
+      ]
+    },
+    {
+      "nombre": "Itaú",
+      "claves": [
+        "itau",
+        "itaú"
+      ],
+      "dominios": [
+        "itau.co"
+      ]
+    },
+    {
+      "nombre": "DIAN",
+      "claves": [
+        "dian"
+      ],
+      "dominios": [
+        "dian.gov.co"
+      ],
+      "ambigua": true
+    },
+    {
+      "nombre": "Policía Nacional",
+      "claves": [
+        "policia",
+        "policía"
+      ],
+      "dominios": [
+        "policia.gov.co"
+      ],
+      "ambigua": true
+    },
+    {
+      "nombre": "SIMIT",
+      "claves": [
+        "simit"
+      ],
+      "dominios": [
+        "fcm.org.co",
+        "simit.org.co"
+      ]
+    },
+    {
+      "nombre": "Servientrega",
+      "claves": [
+        "servientrega"
+      ],
+      "dominios": [
+        "servientrega.com"
+      ]
+    },
+    {
+      "nombre": "Interrapidísimo",
+      "claves": [
+        "interrapidisimo",
+        "interrapidísimo"
+      ],
+      "dominios": [
+        "interrapidisimo.com"
+      ]
+    },
+    {
+      "nombre": "4-72",
+      "claves": [
+        "4-72",
+        "472"
+      ],
+      "dominios": [
+        "4-72.com.co"
+      ],
+      "ambigua": true
+    },
+    {
+      "nombre": "Claro",
+      "claves": [
+        "claro"
+      ],
+      "dominios": [
+        "claro.com.co"
+      ],
+      "ambigua": true
+    },
+    {
+      "nombre": "Movistar",
+      "claves": [
+        "movistar"
+      ],
+      "dominios": [
+        "movistar.co"
+      ],
+      "ambigua": true
+    },
+    {
+      "nombre": "Tigo",
+      "claves": [
+        "tigo"
+      ],
+      "dominios": [
+        "tigo.com.co"
+      ],
+      "ambigua": true
+    }
+  ],
+  "_nota_ambigua": "ambigua=true: la clave también es palabra común ('claro', 'contigo'); solo cuenta si aparece en el remitente o en un dominio, no en el cuerpo."
+}

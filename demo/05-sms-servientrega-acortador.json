@@ -1,0 +1,84 @@
+{
+  "anzuelo": "0.1.0",
+  "mensaje": {
+    "tipo": "sms",
+    "registro": {
+      "archivo": "05-sms-servientrega-acortador.txt",
+      "sha256": "4b8c52c2a457309719124d087759cd531aa8bd923b62871a5b20d1543b775d4d",
+      "bytes": 158,
+      "leido_utc": "2026-12-18T05:14:58Z"
+    },
+    "remitente": {
+      "nombre": "3125550147",
+      "correo": "",
+      "dominio": ""
+    },
+    "asunto": "",
+    "texto": "Servientrega: su paquete esta retenido por direccion incompleta. Actualice sus datos hoy mismo o sera devuelto: hxxps://bit[.]ly/sv-entrega-co",
+    "texto_oculto": "",
+    "enlaces_html": [],
+    "formularios": [],
+    "adjuntos": [],
+    "auth": {},
+    "reply_to": "",
+    "return_path": "",
+    "iocs": {
+      "urls": [
+        "https://bit.ly/sv-entrega-co"
+      ],
+      "dominios": [
+        "bit.ly"
+      ],
+      "ips": [],
+      "correos": [],
+      "telefonos": []
+    }
+  },
+  "reglas": {
+    "puntaje": 50,
+    "veredicto": "sospechoso",
+    "hallazgos": [
+      {
+        "id": "sms_numero_personal",
+        "peso": 12,
+        "titulo": "Mensaje a nombre de Servientrega desde un número de celular común",
+        "evidencia": "las entidades suelen usar códigos cortos (p. ej. 85xxx), no celulares de 10 dígitos",
+        "attack": "T1656",
+        "tactica": "Evasión (suplantación)"
+      },
+      {
+        "id": "acortador",
+        "peso": 12,
+        "titulo": "Enlace acortado que esconde el destino real",
+        "evidencia": "bit[.]ly",
+        "attack": "T1660",
+        "tactica": "Acceso inicial"
+      },
+      {
+        "id": "urgencia",
+        "peso": 12,
+        "titulo": "Presiona con urgencia o amenaza",
+        "evidencia": "hoy mismo, retenido",
+        "attack": "T1566",
+        "tactica": "Ingeniería social"
+      },
+      {
+        "id": "credenciales",
+        "peso": 14,
+        "titulo": "Pide claves, códigos o datos",
+        "evidencia": "actualice sus datos",
+        "attack": "T1598.003",
+        "tactica": "Reconocimiento (robo de credenciales)"
+      }
+    ],
+    "marcas": [
+      "Servientrega"
+    ]
+  },
+  "ia": {},
+  "final": {
+    "veredicto": "sospechoso",
+    "motivo": "solo reglas (modo sin IA)",
+    "revision_humana": true
+  }
+}

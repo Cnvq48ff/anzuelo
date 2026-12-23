@@ -1,0 +1,5 @@
+tipo,valor_defang,evidencia_sha256,veredicto
+url,hxxps://www[.]bancolombia[.]com/personas,f7596ec363e3fa0c528b2c4e03a946a0b058e5c71484db92b4d500bb059fa795,malicioso
+url,hxxp://bancolombia-seguridad[.]top/personas/login?id=88421,f7596ec363e3fa0c528b2c4e03a946a0b058e5c71484db92b4d500bb059fa795,malicioso
+dominio,www[.]bancolombia[.]com,f7596ec363e3fa0c528b2c4e03a946a0b058e5c71484db92b4d500bb059fa795,malicioso
+dominio,bancolombia-seguridad[.]top,f7596ec363e3fa0c528b2c4e03a946a0b058e5c71484db92b4d500bb059fa795,malicioso

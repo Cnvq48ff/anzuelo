@@ -1,0 +1,10 @@
+# Pilas con eso (web pública de Anzuelo): la página, en Cloudflare Pages → https://pilasconeso.pages.dev
+# La IA vive en un servidor aparte (worker/wrangler.toml), porque Pages no admite el contador del cupo diario.
+# Se publica con ./publicar.sh, que usa un inicio de sesión de Cloudflare propio.
+name = "pilasconeso"
+pages_build_output_dir = "./web"
+compatibility_date = "2026-11-01"
+
+[[services]]
+binding = "IA"
+service = "pilasconeso-ia"

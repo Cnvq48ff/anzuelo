@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pilas con eso: ¿ese mensaje es de verdad?</title>
+<meta name="description" content="Pega un mensaje o un enlace y mira qué partes parecen fraude o extorsión. Gratis, sin cuenta, hecho para Colombia.">
+<meta name="theme-color" content="#d3e8dd">
+<link rel="canonical" href="https://pilasconeso.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CO">
+<meta property="og:site_name" content="Pilas con eso">
+<meta property="og:url" content="https://pilasconeso.pages.dev/">
+<meta property="og:title" content="¿Ese mensaje es de verdad?">
+<meta property="og:description" content="Pégalo y mira qué partes parecen fraude o extorsión. Gratis y sin cuenta.">
+<meta property="og:image" content="https://pilasconeso.pages.dev/compartir.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pilas con eso: ¿ese mensaje es de verdad?">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icono-180.png">
+<link rel="preload" href="fuentes/overpass.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilos.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="saltar" href="#texto">Ir a revisar un mensaje</a>
+<div class="hoja">
+  <canvas id="sello" class="sello" aria-hidden="true"></canvas>
+  <header class="cabecera">
+    <a class="marca" href="./" translate="no"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill-rule="evenodd" d="M44 36H184A28 28 0 0 1 212 64V160A28 28 0 0 1 184 188H112L64 236V188H44A28 28 0 0 1 16 160V64A28 28 0 0 1 44 36ZM231.0 82.0h4.0a9.0 9.0 0 0 1 9.0 9.0v42.0a9.0 9.0 0 0 1 -9.0 9.0h-4.0a9.0 9.0 0 0 1 -9.0 -9.0v-42.0a9.0 9.0 0 0 1 9.0 -9.0zM56.0 66.0h16.0a6.0 6.0 0 0 1 6.0 6.0v80.0a6.0 6.0 0 0 1 -6.0 6.0h-16.0a6.0 6.0 0 0 1 -6.0 -6.0v-80.0a6.0 6.0 0 0 1 6.0 -6.0zM106.0 66.0h16.0a6.0 6.0 0 0 1 6.0 6.0v80.0a6.0 6.0 0 0 1 -6.0 6.0h-16.0a6.0 6.0 0 0 1 -6.0 -6.0v-80.0a6.0 6.0 0 0 1 6.0 -6.0zM156.0 66.0h16.0a6.0 6.0 0 0 1 6.0 6.0v42.0a6.0 6.0 0 0 1 -6.0 6.0h-16.0a6.0 6.0 0 0 1 -6.0 -6.0v-42.0a6.0 6.0 0 0 1 6.0 -6.0zM156.0 132.0h16.0a6.0 6.0 0 0 1 6.0 6.0v14.0a6.0 6.0 0 0 1 -6.0 6.0h-16.0a6.0 6.0 0 0 1 -6.0 -6.0v-14.0a6.0 6.0 0 0 1 6.0 -6.0z"/></svg>Pilas con eso</a>
+    <a href="privacidad.html">Privacidad</a>
+  </header>
+  <div class="apertura">
+    <div class="pregunta">
+      <h1>¿Ese mensaje es de verdad?</h1>
+      <p>Pégalo y lo pasamos por la lámpara, como un billete. Lo que parezca fraude o extorsión queda a la vista.</p>
+    </div>
+    <form id="formulario" novalidate>
+      <div class="papel">
+        <label for="texto">El mensaje o el enlace</label>
+        <textarea id="texto" name="mensaje" rows="5" maxlength="20000" autocomplete="off" spellcheck="false" aria-describedby="privado error" placeholder="Su cuenta será bloqueada, ingrese a…"></textarea>
+        <div class="acciones">
+          <button type="submit" class="principal">Revisar mensaje</button>
+          <button type="button" id="limpiar" class="simple" hidden>Borrar</button>
+        </div>
+        <p id="error" class="error" role="alert"></p>
+        <p id="privado">Se revisa en tu propio celular o computador. No se envía, salvo que después pidas la opinión de la IA.</p>
+      </div>
+    </form>
+  </div>
+</div>
+<main>
+  <section id="resultado" tabindex="-1" aria-labelledby="veredicto" hidden></section>
+
+  <section class="ayuda" id="ayuda">
+    <div>
+      <h2>Copia el mensaje sin abrirlo</h2>
+      <ol>
+        <li>Deja el dedo sobre el mensaje hasta que se marque.</li>
+        <li>Toca «Copiar». No toques el enlace.</li>
+        <li>Vuelve aquí y pégalo en la hoja blanca.</li>
+      </ol>
+    </div>
+    <div>
+      <h2>O mira cómo funciona</h2>
+      <p>Estos mensajes son inventados:</p>
+      <div id="ejemplos"></div>
+    </div>
+  </section>
+  <noscript><p>Esta página necesita JavaScript, porque la revisión ocurre en tu propio navegador.</p></noscript>
+</main>
+<footer>
+  <div class="pie">
+    <p class="lineas"><a href="tel:165"><strong>165</strong> <span>Extorsión y secuestro, GAULA</span></a><a href="tel:123"><strong>123</strong> <span>Emergencias</span></a></p>
+    <p>Pilas con eso es un proyecto independiente. No pertenece a la Policía ni a ningún banco, puede equivocarse y no reemplaza una denuncia.</p>
+  </div>
+</footer>
+<div class="tubo" aria-hidden="true"></div>
+<dialog id="dialogo-ia" aria-labelledby="t-dialogo">
+  <h2 id="t-dialogo">Esto es lo que se enviará</h2>
+  <p>Ocultamos los teléfonos, correos, documentos y tarjetas que reconocimos. <strong>Los nombres y las direcciones de casas no se ocultan solos.</strong> Bórralos aquí si aparecen.</p>
+  <label for="texto-ia">Texto para la IA</label>
+  <textarea id="texto-ia" name="texto-ia" rows="7" maxlength="6000" spellcheck="false" autocomplete="off"></textarea>
+  <label class="casilla"><input type="checkbox" id="acepto"> <span>Acepto que este texto se envíe a Cloudflare para que un modelo de IA lo analice una vez. Leí la <a href="privacidad.html" target="_blank" rel="noopener">política de privacidad</a>.</span></label>
+  <div class="acciones">
+    <button type="button" class="principal" id="enviar-ia" disabled>Enviar a la IA</button>
+    <button type="button" class="simple" id="cancelar-ia">Cancelar</button>
+  </div>
+</dialog>
+</body>
+</html>

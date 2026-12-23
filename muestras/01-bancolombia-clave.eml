@@ -1,0 +1,19 @@
+Received: from mail.ejemplo-falso.invalid (unknown [203.0.113.45])
+	by mx.example.org with ESMTP; Tue, 16 Dec 2026 08:12:00 -0500
+Authentication-Results: mx.example.org; spf=fail smtp.mailfrom=bancolombia-seguridad.top; dkim=none; dmarc=fail header.from=bancolombia-seguridad.top
+Return-Path: <rebote@envios-masivos.xyz>
+From: "Bancolombia Alertas" <alertas@bancolombia-seguridad.top>
+Reply-To: soporte.bancolombia.co@correo-gratis.example
+To: usuario@example.org
+Subject: Su cuenta sera bloqueada en 24 horas
+Date: Tue, 16 Dec 2026 08:11:00 -0500
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+
+<html><body>
+<p>Estimado cliente,</p>
+<p>Detectamos un ingreso inusual. Su cuenta sera <b>bloqueada en 24 horas</b> si no actualiza sus datos.</p>
+<p>Para evitarlo, ingrese aqui con su usuario y clave y el codigo de seguridad que le llegara por SMS:</p>
+<p><a href="http://bancolombia-seguridad.top/personas/login?id=88421">https://www.bancolombia.com/personas</a></p>
+<p>Gracias por confiar en nosotros.</p>
+</body></html>

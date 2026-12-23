@@ -1,0 +1,84 @@
+{
+  "anzuelo": "0.1.0",
+  "mensaje": {
+    "tipo": "sms",
+    "registro": {
+      "archivo": "06-sms-transferencia-pendiente.txt",
+      "sha256": "f469eb45018ccfbb7cc5b5b21761ed63f938c1b79228e9528b283ab5ed279eb4",
+      "bytes": 179,
+      "leido_utc": "2026-12-18T05:14:58Z"
+    },
+    "remitente": {
+      "nombre": "85954",
+      "correo": "",
+      "dominio": ""
+    },
+    "asunto": "",
+    "texto": "Bancolombia le informa: tiene una transferencia pendiente por $1.250.000. Para aceptarla ingrese a bancolombia.transferencias-co.click y confirme con su clave dinamica.",
+    "texto_oculto": "",
+    "enlaces_html": [],
+    "formularios": [],
+    "adjuntos": [],
+    "auth": {},
+    "reply_to": "",
+    "return_path": "",
+    "iocs": {
+      "urls": [
+        "http://bancolombia.transferencias-co.click"
+      ],
+      "dominios": [
+        "bancolombia.transferencias-co.click"
+      ],
+      "ips": [],
+      "correos": [],
+      "telefonos": []
+    }
+  },
+  "reglas": {
+    "puntaje": 61,
+    "veredicto": "malicioso",
+    "hallazgos": [
+      {
+        "id": "dominio_imita",
+        "peso": 30,
+        "titulo": "Enlace a un dominio que imita a Bancolombia",
+        "evidencia": "bancolombia[.]transferencias-co[.]click: contiene «bancolombia» pero no es un dominio oficial de Bancolombia",
+        "attack": "T1583.001",
+        "tactica": "Desarrollo de recursos (dominio)"
+      },
+      {
+        "id": "tld",
+        "peso": 8,
+        "titulo": "Dominio con terminación muy usada en fraudes",
+        "evidencia": "bancolombia[.]transferencias-co[.]click",
+        "attack": "T1583.001",
+        "tactica": "Desarrollo de recursos (dominio)"
+      },
+      {
+        "id": "urgencia",
+        "peso": 9,
+        "titulo": "Presiona con urgencia o amenaza",
+        "evidencia": "pendiente",
+        "attack": "T1566",
+        "tactica": "Ingeniería social"
+      },
+      {
+        "id": "credenciales",
+        "peso": 14,
+        "titulo": "Pide claves, códigos o datos",
+        "evidencia": "clave",
+        "attack": "T1598.003",
+        "tactica": "Reconocimiento (robo de credenciales)"
+      }
+    ],
+    "marcas": [
+      "Bancolombia"
+    ]
+  },
+  "ia": {},
+  "final": {
+    "veredicto": "malicioso",
+    "motivo": "solo reglas (modo sin IA)",
+    "revision_humana": true
+  }
+}

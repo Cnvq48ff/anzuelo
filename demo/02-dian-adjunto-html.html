@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anzuelo · 02-dian-adjunto-html.eml</title>
+<style>
+body{font:15px/1.5 system-ui,sans-serif;background:#0e0e10;color:#e8e6e3;margin:0;padding:2rem;max-width:1000px;margin:auto}
+h1{font-size:1.3rem;margin:.2rem 0} h2{font-size:1rem;text-transform:uppercase;letter-spacing:.08em;color:#9a9690;margin-top:2rem}
+.ver{border-left:6px solid #e0283f;background:#18181b;padding:1rem 1.2rem;border-radius:6px}
+.ver b.v{color:#e0283f;font-size:1.6rem;text-transform:uppercase} .muted{color:#9a9690}
+table{border-collapse:collapse;width:100%;font-size:.9rem} td,th{border-bottom:1px solid #2a2a2e;padding:.45rem;vertical-align:top;text-align:left}
+td.n{font-weight:700;color:#e0283f} code{background:#202024;padding:0 .25rem;border-radius:3px;word-break:break-all}
+.tag{background:#2a2a2e;border-radius:3px;padding:0 .3rem;font-size:.8rem} pre{white-space:pre-wrap;background:#18181b;padding:1rem;border-radius:6px;font-size:.85rem}
+</style></head><body>
+<p class=muted>Anzuelo 0.1.0 · análisis de phishing</p>
+<h1>02-dian-adjunto-html.eml</h1>
+<div class=ver><b class=v>malicioso</b> · reglas 100/100<br>
+<span class=muted>solo reglas (modo sin IA) · requiere revisión humana</span>
+<p>No abras enlaces ni adjuntos, no respondas y repórtalo. Si ya diste datos, llama a tu banco por el número del respaldo de la tarjeta y cambia tus claves.</p></div>
+<h2>Registro de la evidencia</h2>
+<p>SHA-256 <code>e7552064a11189eecebaa379e1f9e2c0191ec5d485a3b4bd9deb3cf06ba6f481</code> · 1199 bytes · leído 2026-12-18T05:14:58Z (UTC)</p><p><b>De:</b> DIAN Notificaciones &lt;notificaciones@dian-notificaciones[.]xyz&gt;<br><b>Asunto:</b> Factura electronica pendiente - evite multa<br><b>Autenticación:</b> SPF=softfail · DKIM=fail · DMARC=fail</p>
+<h2>Hallazgos de las reglas</h2>
+<table><tr><th>Peso</th><th>Hallazgo</th><th>Evidencia</th><th>ATT&amp;CK / OWASP</th></tr><tr><td class=n>20</td><td>El correo no pasa la autenticación del dominio</td><td><code>SPF=softfail, DKIM=fail, DMARC=fail</code></td><td><span class=tag>T1566</span> Acceso inicial</td></tr><tr><td class=n>25</td><td>Dice ser DIAN pero escribe desde otro dominio</td><td><code>remitente notificaciones@dian-notificaciones[.]xyz; oficiales: dian.gov.co</code></td><td><span class=tag>T1656</span> Evasión (suplantación)</td></tr><tr><td class=n>30</td><td>Enlace a un dominio que imita a DIAN</td><td><code>dian-documentos[.]xyz: contiene «dian» pero no es un dominio oficial de DIAN</code></td><td><span class=tag>T1583.001</span> Desarrollo de recursos (dominio)</td></tr><tr><td class=n>8</td><td>Dominio con terminación muy usada en fraudes</td><td><code>dian-documentos[.]xyz</code></td><td><span class=tag>T1583.001</span> Desarrollo de recursos (dominio)</td></tr><tr><td class=n>15</td><td>Presiona con urgencia o amenaza</td><td><code>evite, hoy mismo, multa, pendiente</code></td><td><span class=tag>T1566</span> Ingeniería social</td></tr><tr><td class=n>25</td><td>Adjunto de un tipo usado para atacar</td><td><code>Factura_DIAN_2026.pdf.html (text/html, SHA-256 7693bbd0002bc2ef…)</code></td><td><span class=tag>T1566.001</span> Acceso inicial</td></tr><tr><td class=n>25</td><td>El adjunto trae un formulario que envía datos a internet</td><td><code>hxxps://dian-documentos[.]xyz/recibir[.]php</code></td><td><span class=tag>T1566.001</span> Acceso inicial</td></tr></table>
+<h2>Segunda opinión de IA</h2><p>No se usó IA (modo solo reglas).</p>
+<h2>IOCs (desactivados, no se pueden abrir)</h2><ul><li><b>urls</b>: <code>hxxps://dian-documentos[.]xyz/recibir[.]php</code></li><li><b>dominios</b>: <code>dian-documentos[.]xyz</code></li></ul>
+<h2>Texto analizado</h2><pre>Senor contribuyente: tiene una factura electronica pendiente de revision. Abra el documento adjunto hoy mismo para evitar una multa.</pre>
+
+</body></html>
